@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-212002-0C74-JoshiRustThueMorseFiniteNonemptyOddFibers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $D_n$ be the set of positive odd differences $d$ for which the longest monochromatic arithmetic progression in the Thue–Morse word with difference $d$ has length $n$. Write\n$$\nD_n=\\{d\\in\\mathbb{N}_{>0}\\mid d\\text{ is odd and }A_t(d)=n\\},\n\\qquad\nF=\\{n\\in\\mathbb{N}_{>0}\\mid 0<|D_n|<\\infty\\}.\n$$\nIs $F$ infinite, or is $F=\\{2,4,5\\}$? Determine which of the proposed alternatives holds, or show that both fail.\n\nIn this question a finite value of $O_{\\max}(n)$ means a positive integer, corresponding to a finite nonempty $D_n$. The printed inequality $O_{\\max}(n)<\\infty$ also includes the value $-\\infty$ in the extended order. The first clause of Question 3.7 covers those empty fibers. The two alternatives above use the finite-value reading of its third clause. Table 1 gives $O_{\\max}(2)=1$, $O_{\\max}(4)=35$, and $O_{\\max}(5)=29$.",
+          "title": "Finite nonempty odd fibers of Thue–Morse progression maxima",
+          "value": "Determines whether infinitely many Thue–Morse progression maxima occur for a finite nonempty set of odd differences, or whether only the three lengths listed by the authors have that property."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $D_n$ 为使 Thue–Morse 字中公差为 $d$ 的最长单色等差数列长度恰为 $n$ 的所有正奇数公差 $d$ 所成的集合。记\n$$\nD_n=\\{d\\in\\mathbb{N}_{>0}\\mid d\\equiv 1\\pmod{2},\\ A_t(d)=n\\},\n\\qquad\nF=\\{n\\in\\mathbb{N}_{>0}\\mid 0<|D_n|<\\infty\\}.\n$$\n集合 $F$ 是否为无限集，还是恰有 $F=\\{2,4,5\\}$？判定这两个选项中哪一个成立，或证明两者都不成立。\n\n这里 $O_{\\max}(n)$ 取有限值是指其值为正整数，对应 $D_n$ 非空且有限。按扩展顺序理解，原文印出的不等式 $O_{\\max}(n)<\\infty$ 也涵盖 $-\\infty$。问题 3.7 的第一小问讨论这些空纤维。这里的两个选项均按第三小问中的有限值理解。表 1 给出 $O_{\\max}(2)=1$、$O_{\\max}(4)=35$ 和 $O_{\\max}(5)=29$。",
+          "title": "Thue–Morse 字中最长单色等差数列长度的非空有限奇公差纤维",
+          "value": "判定 Thue–Morse 字中，由非空有限多个奇数公差实现的最长单色等差数列长度是否有无穷多个，或者是否恰为作者列出的三个长度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gandhar Joshi",
+          "Dan Rust"
+        ],
+        "locator": "Third clause of Question Three dot Seven, in the subsection on preimages of maximum progression lengths, page seven of arXiv version two. The preceding definition is on page six.",
+        "path": "README.md",
+        "prior_credit": "Gandhar Joshi and Dan Rust posed the question, established the largest odd difference for maximum length four in Proposition Three dot Six, and gave the small cases in Table One. The reduction to odd differences uses a scaling identity from prior work by Ibai Aedo, Uwe Grimm, Yasushi Nagai and Petra Staynova.",
+        "revision": "7d60c24b920d7a53e9a54334e91a56846ee8405e",
+        "sha256": "a1742fcc8893fca2a0e38171085db06cafa5a05f308bf90935937e2b3701ba19"
+      },
+      "state": "preparing",
+      "target_digest": "98cb2e1973adc9e69804bb60b225dffb6517ae3884d0e22ce9be172b6d1ac562"
+    }
+  }
 }
