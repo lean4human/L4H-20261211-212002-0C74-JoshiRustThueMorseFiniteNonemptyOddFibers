@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $t=(t_i)_{i\\ge0}$ be the zero-indexed Thue–Morse word. The letter $t_i$ is the parity of the number of ones in the binary expansion of $i$.",
+      "id": "thue-morse-word",
+      "lean_fragment": "let word : Nat → Bool :=\n    Nat.binaryRec false (fun bit _ parity => bit != parity)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $d$, a progression of positive integer length $\\ell$ starting at a nonnegative integer $s$ is monochromatic exactly when\n$$\nt_{s+jd}=t_s\\qquad\\text{for every integer }0\\le j<\\ell.\n$$",
+      "id": "monochromatic-progression",
+      "lean_fragment": "let monochromatic (d s length : Nat) : Prop :=\n    ∀ j : Nat, j < length → word (s + j * d) = word s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, let $D_n$ be the set of positive odd differences $d$ for which the longest monochromatic arithmetic progression in the Thue–Morse word with difference $d$ has length $n$.",
+      "id": "positive-odd-difference-and-exact-maximum",
+      "lean_fragment": "let fiber (n : Nat) : Set Nat :=\n    {d | 0 < d ∧ Odd d ∧\n      (∃ s : Nat, monochromatic d s n) ∧\n      (∀ s length : Nat, monochromatic d s length → length ≤ n)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "F=\\{n\\in\\mathbb{N}_{>0}\\mid 0<|D_n|<\\infty\\}.",
+      "id": "finite-nonempty-fibers",
+      "lean_fragment": "let finiteValues : Set Nat :=\n    {n | 0 < n ∧ (fiber n).Nonempty ∧ (fiber n).Finite}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $F$ infinite, or is $F=\\{2,4,5\\}$? Determine which of the proposed alternatives holds, or show that both fail.",
+      "id": "alternatives",
+      "lean_fragment": "Set.Infinite finiteValues ∨ finiteValues = ({2, 4, 5} : Set Nat)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7d60c24b920d7a53e9a54334e91a56846ee8405e",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asks whether infinitely many lengths have a finite nonempty set of positive odd common differences or whether exactly the lengths two, four and five have that property. It expresses a maximum by requiring an attaining start and a bound valid at every start.",
+      "credit": "Gandhar Joshi and Dan Rust posed the question, proved the largest odd difference at maximum length four, and recorded the seven cases in their first table. Their reduction to odd differences uses the doubling identity credited to Ibai Aedo, Uwe Grimm, Yasushi Nagai and Petra Staynova.",
+      "motivation": "The first seven lengths exhibit empty fibers, infinite fibers, and finite nonempty fibers. The question asks how often the last type occurs among all positive lengths.",
+      "statement": "For each positive integer $n$, let $D_n$ be the set of positive odd differences $d$ for which the longest monochromatic arithmetic progression in the Thue–Morse word with difference $d$ has length $n$. Write\n$$\nD_n=\\{d\\in\\mathbb{N}_{>0}\\mid d\\text{ is odd and }A_t(d)=n\\},\n\\qquad\nF=\\{n\\in\\mathbb{N}_{>0}\\mid 0<|D_n|<\\infty\\}.\n$$\nIs $F$ infinite, or is $F=\\{2,4,5\\}$? Determine which of the proposed alternatives holds, or show that both fail.\n\nIn this question a finite value of $O_{\\max}(n)$ means a positive integer, corresponding to a finite nonempty $D_n$. The printed inequality $O_{\\max}(n)<\\infty$ also includes the value $-\\infty$ in the extended order. The first clause of Question 3.7 covers those empty fibers. The two alternatives above use the finite-value reading of its third clause. Table 1 gives $O_{\\max}(2)=1$, $O_{\\max}(4)=35$, and $O_{\\max}(5)=29$.",
+      "title": "Finite nonempty odd fibers of Thue–Morse progression maxima"
+    },
+    "zh": {
+      "contribution": "形式化命题询问具有非空有限正奇数公差集合的长度是否有无穷多个，或是否恰为二、四、五。它用达到该长度的起点和对所有起点有效的上界来表达最长长度。",
+      "credit": "Gandhar Joshi 和 Dan Rust 提出了这个问题，证明了最长长度为四时的最大奇公差，并在第一张表中列出最初七个长度的情形。将公差限制为奇数所用的倍增恒等式归功于 Ibai Aedo、Uwe Grimm、Yasushi Nagai 和 Petra Staynova。",
+      "motivation": "论文计算了最初七个长度，对应的奇公差集合中既有空集，也有无限集和非空有限集。第三小问追问在全部正整数长度中，最后一种情形出现多少次。",
+      "statement": "对每个正整数 $n$，令 $D_n$ 为使 Thue–Morse 字中公差为 $d$ 的最长单色等差数列长度恰为 $n$ 的所有正奇数公差 $d$ 所成的集合。记\n$$\nD_n=\\{d\\in\\mathbb{N}_{>0}\\mid d\\equiv 1\\pmod{2},\\ A_t(d)=n\\},\n\\qquad\nF=\\{n\\in\\mathbb{N}_{>0}\\mid 0<|D_n|<\\infty\\}.\n$$\n集合 $F$ 是否为无限集，还是恰有 $F=\\{2,4,5\\}$？判定这两个选项中哪一个成立，或证明两者都不成立。\n\n这里 $O_{\\max}(n)$ 取有限值是指其值为正整数，对应 $D_n$ 非空且有限。按扩展顺序理解，原文印出的不等式 $O_{\\max}(n)<\\infty$ 也涵盖 $-\\infty$。问题 3.7 的第一小问讨论这些空纤维。这里的两个选项均按第三小问中的有限值理解。表 1 给出 $O_{\\max}(2)=1$、$O_{\\max}(4)=35$ 和 $O_{\\max}(5)=29$。",
+      "title": "Thue–Morse 字中最长单色等差数列长度的非空有限奇公差纤维"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-212002-0C74-JoshiRustThueMorseFiniteNonemptyOddFibers",
+  "review_scope": {
+    "boundary_cases": "A singleton progression always fits. Zero length can appear in the auxiliary universal bound and contributes no restriction there. Empty and infinite odd fibers are both excluded from the set under consideration.",
+    "correspondence": {
+      "conclusion": "The global set of qualifying lengths is infinite or consists exactly of two, four and five. The negation rules out both alternatives.",
+      "correspondence": "The Lean fiber uses attainment and a uniform bound to express exact maximum length. Its outer set combines positive length, fiber nonemptiness and fiber finiteness.",
+      "definitions": "Definitions Two dot Two and Two dot Three fix the monochromatic progression and global maximum. Example Two dot Ten fixes the word. The paragraph before Table One defines the extended odd maximum.",
+      "hypotheses": "Lengths and odd differences are positive, starts are arbitrary nonnegative indices, and monochromaticity permits either letter.",
+      "reviewer": "site-review-tGKY_QqTexNbnLCj_B4bkKAnkjSU56L_DgaRHtvcjTk",
+      "scope": "The third clause is read in the finite-value sense shared by its two alternatives. The source’s extended-order inequality by itself also includes empty fibers, which have their own question in the first clause.",
+      "source_statement": "This is the third clause of Question Three dot Seven of Joshi and Rust, in the subsection on preimages of maximum lengths in the second arXiv version."
+    },
+    "dependencies": "The frozen proposition uses Mathlib natural-number and set definitions. The dichotomy takes no additional maximum-length, scaling or earliest-start theorem as a hypothesis.",
+    "domains": "Thue–Morse indices and progression offsets are natural numbers beginning at zero. Difference and candidate length are positive naturals, and the difference must also be odd.",
+    "nonvacuity": "Table One establishes three qualifying lengths. The two alternatives still require global information about all positive lengths.",
+    "preparer": "site-publication-7d60c24b920d7a53e9a54334e91a56846ee8405e",
+    "reviewer": "site-review-tGKY_QqTexNbnLCj_B4bkKAnkjSU56L_DgaRHtvcjTk",
+    "source_sha256": "a1742fcc8893fca2a0e38171085db06cafa5a05f308bf90935937e2b3701ba19",
+    "target_digest": "98cb2e1973adc9e69804bb60b225dffb6517ae3884d0e22ce9be172b6d1ac562"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gandhar Joshi",
+      "Dan Rust"
+    ],
+    "locator": "Third clause of Question Three dot Seven, in the subsection on preimages of maximum progression lengths, page seven of arXiv version two. The preceding definition is on page six.",
+    "path": "README.md",
+    "prior_credit": "Gandhar Joshi and Dan Rust posed the question, established the largest odd difference for maximum length four in Proposition Three dot Six, and gave the small cases in Table One. The reduction to odd differences uses a scaling identity from prior work by Ibai Aedo, Uwe Grimm, Yasushi Nagai and Petra Staynova.",
+    "revision": "7d60c24b920d7a53e9a54334e91a56846ee8405e",
+    "sha256": "a1742fcc8893fca2a0e38171085db06cafa5a05f308bf90935937e2b3701ba19"
+  },
+  "source_digest": "a1742fcc8893fca2a0e38171085db06cafa5a05f308bf90935937e2b3701ba19",
+  "sources": {
+    "README.md": {
+      "sha256": "a1742fcc8893fca2a0e38171085db06cafa5a05f308bf90935937e2b3701ba19"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let word : Nat → Bool :=\n    Nat.binaryRec false (fun bit _ parity => bit != parity)\n  let monochromatic (d s length : Nat) : Prop :=\n    ∀ j : Nat, j < length → word (s + j * d) = word s\n  let fiber (n : Nat) : Set Nat :=\n    {d | 0 < d ∧ Odd d ∧\n      (∃ s : Nat, monochromatic d s n) ∧\n      (∀ s length : Nat, monochromatic d s length → length ≤ n)}\n  let finiteValues : Set Nat :=\n    {n | 0 < n ∧ (fiber n).Nonempty ∧ (fiber n).Finite}\n  Set.Infinite finiteValues ∨ finiteValues = ({2, 4, 5} : Set Nat)\n",
+    "state": "preparing",
+    "target_digest": "98cb2e1973adc9e69804bb60b225dffb6517ae3884d0e22ce9be172b6d1ac562"
+  },
+  "target_id": "proposition"
+}
