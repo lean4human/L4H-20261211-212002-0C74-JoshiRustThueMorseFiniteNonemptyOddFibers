@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The base case supplies the letter at index zero. Leading zero digits leave parity unchanged.",
+      "clause": "thue-morse-word",
+      "conclusion": "The recursion computes the parity of the ones, matching the paper’s two-state automaton in Example Two dot Ten.",
+      "definitions": "The Boolean base letter is zero, and appending a binary one toggles the parity while a zero preserves it.",
+      "dependencies": "This definition uses natural-number binary recursion and Boolean inequality from the frozen Mathlib environment.",
+      "hypotheses": "The binary expansion is that of a nonnegative index and carries no separate size assumption.",
+      "nonvacuity": "Both letters occur, with the first two indices yielding zero and one respectively.",
+      "quantifiers": "The word has a letter at every natural index, including zero.",
+      "scope_and_credit": "Joshi and Rust specify the standard Thue–Morse word through Example Two dot Ten and Figure One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length one tests just the first letter. The empty offset range at length zero has no effect on membership for a positive maximum.",
+      "clause": "monochromatic-progression",
+      "conclusion": "Equality with the first letter at every offset expresses exactly the constant-letter progression in the paper.",
+      "definitions": "The term at the given offset is indexed by the start plus the offset times the common difference.",
+      "dependencies": "Progression indices use natural-number arithmetic, and their letters use the previously defined binary parity word.",
+      "hypotheses": "Positivity of the common difference and attained length is imposed when the predicate is used for fiber membership.",
+      "nonvacuity": "For every start and positive difference, a one-letter progression exists and meets the predicate.",
+      "quantifiers": "Every natural offset strictly smaller than the progression length is tested for every specified start.",
+      "scope_and_credit": "This predicate specializes the authors’ Definition Two dot Two to the Thue–Morse word and permits both letters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Difference zero is excluded. Unbounded attainable lengths fail the universal upper bound for each fixed finite length.",
+      "clause": "positive-odd-difference-and-exact-maximum",
+      "conclusion": "The conjunction gives precisely the odd positive differences with maximum progression length equal to the given length.",
+      "definitions": "Exact maximum length combines attainment with an upper bound over the entire set of monochromatic lengths at the given difference.",
+      "dependencies": "The progression predicate supplies the letter equality. No formula for the maximum or earliest start is assumed.",
+      "hypotheses": "The difference is explicitly positive and odd. The set of candidate maximum lengths is later restricted to positive natural numbers.",
+      "nonvacuity": "Requiring an attaining progression distinguishes equality with the maximum from an arbitrary upper bound.",
+      "quantifiers": "There is at least one attaining natural start, and every natural start and every attainable length are subject to the bound.",
+      "scope_and_credit": "The global maximum is Definition Two dot Three, and the restriction to odd differences is the authors’ setup in Subsection Three dot Two dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty fiber has extended value negative infinity. An infinite fiber has extended value positive infinity. Each falls outside the outer set.",
+      "clause": "finite-nonempty-fibers",
+      "conclusion": "A length enters the outer set exactly when its extended odd maximum is an ordinary positive integer.",
+      "definitions": "A positive finite cardinality means the fiber is nonempty and finite. Its largest member is then a positive integer.",
+      "dependencies": "The correspondence uses that a finite nonempty set of natural numbers has a largest element and that every bounded subset is finite.",
+      "hypotheses": "The length is positive, and the fiber uses positive odd differences with the specified exact maximum length.",
+      "nonvacuity": "Table One supplies at least the lengths two, four and five. The existence of these lengths is consistent with the explicit nonemptiness test on each fiber.",
+      "quantifiers": "The length ranges over all positive natural numbers. The two predicates are applied to the entire fiber at each such length.",
+      "scope_and_credit": "This is the third subquestion’s finite-value reading. The first subquestion separately asks about the empty fibers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The right disjunct rules out additional qualifying lengths. A different finite set would make both disjuncts false.",
+      "clause": "alternatives",
+      "conclusion": "The proposition asserts the disjunction. Its negation excludes infinitude and exact equality with the three listed lengths.",
+      "definitions": "The set on the right has exactly three members. The other disjunct asserts infinitude of the outer set of lengths.",
+      "dependencies": "Both alternatives depend on the same outer set. The table and the adjacent infinite-fiber result are context for distinct claims.",
+      "hypotheses": "Membership throughout is the positive-length finite nonempty fiber condition already defined in the target.",
+      "nonvacuity": "The listed cases witness membership and leave open both infinitude and exact equality. A single additional case would only rule out equality.",
+      "quantifiers": "The infinitude test and the set equality each apply to the entire set of qualifying positive lengths.",
+      "scope_and_credit": "Joshi and Rust explicitly pose these alternatives in Question Three dot Seven, third clause, in the cited 2025 version.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ab51e5b2543b4d2ffb709c069eedec58e725f2aaeb6783f3ab63f1db30d3e74e",
+  "repository": "lean4human/L4H-20261211-212002-0C74-JoshiRustThueMorseFiniteNonemptyOddFibers",
+  "reviewer_operation": "site-review-tGKY_QqTexNbnLCj_B4bkKAnkjSU56L_DgaRHtvcjTk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean target carry the binary parity word, the complete finite progression, the positive odd difference, the attained global maximum with a bound at every start, the finite nonempty fiber condition, and both alternatives over the full set of positive lengths. The text explicitly records the extended-order ambiguity in the printed third clause and follows its contextual finite-value reading, supported by the contrast between empty fibers and finite positive values in the definition, the separate empty-fiber clause and the examples in Table One. The proposition records the authors’ proposed dichotomy and its possible negation. The neighboring infinite-fiber and earliest-start questions have their own conclusions.",
+  "source_digest": "a1742fcc8893fca2a0e38171085db06cafa5a05f308bf90935937e2b3701ba19",
+  "target_id": "proposition"
+}

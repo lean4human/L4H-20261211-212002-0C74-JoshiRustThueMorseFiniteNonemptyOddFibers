@@ -24,6 +24,30 @@
           "value": "判定 Thue–Morse 字中，由非空有限多个奇数公差实现的最长单色等差数列长度是否有无穷多个，或者是否恰为作者列出的三个长度。"
         }
       },
+      "review": {
+        "boundary_cases": "A singleton progression always fits. Zero length can appear in the auxiliary universal bound and contributes no restriction there. Empty and infinite odd fibers are both excluded from the set under consideration.",
+        "correspondence": {
+          "conclusion": "The global set of qualifying lengths is infinite or consists exactly of two, four and five. The negation rules out both alternatives.",
+          "correspondence": "The Lean fiber uses attainment and a uniform bound to express exact maximum length. Its outer set combines positive length, fiber nonemptiness and fiber finiteness.",
+          "definitions": "Definitions Two dot Two and Two dot Three fix the monochromatic progression and global maximum. Example Two dot Ten fixes the word. The paragraph before Table One defines the extended odd maximum.",
+          "hypotheses": "Lengths and odd differences are positive, starts are arbitrary nonnegative indices, and monochromaticity permits either letter.",
+          "reviewer": "site-review-tGKY_QqTexNbnLCj_B4bkKAnkjSU56L_DgaRHtvcjTk",
+          "scope": "The third clause is read in the finite-value sense shared by its two alternatives. The source’s extended-order inequality by itself also includes empty fibers, which have their own question in the first clause.",
+          "source_statement": "This is the third clause of Question Three dot Seven of Joshi and Rust, in the subsection on preimages of maximum lengths in the second arXiv version."
+        },
+        "dependencies": "The frozen proposition uses Mathlib natural-number and set definitions. The dichotomy takes no additional maximum-length, scaling or earliest-start theorem as a hypothesis.",
+        "domains": "Thue–Morse indices and progression offsets are natural numbers beginning at zero. Difference and candidate length are positive naturals, and the difference must also be odd.",
+        "evidence": {
+          "audit_sha256": "679cdb6f0896d780652c0d8a13029a7863b20ca7a9441943c61a62d94fbeb64c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ab51e5b2543b4d2ffb709c069eedec58e725f2aaeb6783f3ab63f1db30d3e74e"
+        },
+        "nonvacuity": "Table One establishes three qualifying lengths. The two alternatives still require global information about all positive lengths.",
+        "preparer": "site-publication-7d60c24b920d7a53e9a54334e91a56846ee8405e",
+        "reviewer": "site-review-tGKY_QqTexNbnLCj_B4bkKAnkjSU56L_DgaRHtvcjTk",
+        "source_sha256": "a1742fcc8893fca2a0e38171085db06cafa5a05f308bf90935937e2b3701ba19",
+        "target_digest": "98cb2e1973adc9e69804bb60b225dffb6517ae3884d0e22ce9be172b6d1ac562"
+      },
       "source": {
         "authors": [
           "Gandhar Joshi",
@@ -35,7 +59,7 @@
         "revision": "7d60c24b920d7a53e9a54334e91a56846ee8405e",
         "sha256": "a1742fcc8893fca2a0e38171085db06cafa5a05f308bf90935937e2b3701ba19"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "98cb2e1973adc9e69804bb60b225dffb6517ae3884d0e22ce9be172b6d1ac562"
     }
   }
